@@ -22,7 +22,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setVisible(true);
           io.disconnect();
         }

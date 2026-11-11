@@ -19,8 +19,8 @@ export interface DodgeInput {
   viewport: { width: number; height: number };
   button: { width: number; height: number };
   current: Point;
-  avoid?: Box;
-  pointer?: Point;
+  avoid?: Box | undefined;
+  pointer?: Point | undefined;
   random?: () => number;
   margin?: number;
 }
@@ -95,6 +95,8 @@ export function pickDodgePosition({
     toBox(maxX, maxY),
   ].sort((a, b) => Math.hypot(b.x - from.x, b.y - from.y) - Math.hypot(a.x - from.x, a.y - from.y));
   const corner =
-    corners.find(isSafe) ?? corners.find((c) => !safeZone || !overlaps(c, safeZone)) ?? corners[0];
+    corners.find(isSafe) ??
+    corners.find((c) => !safeZone || !overlaps(c, safeZone)) ??
+    toBox(minX, minY);
   return { x: Math.round(corner.x), y: Math.round(corner.y) };
 }
