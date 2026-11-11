@@ -1,15 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { DoodleArrow, DoodleHeart, DoodleSwash } from "@/components/love/Doodles";
 import { FloatingHearts } from "@/components/love/FloatingHearts";
 import { HeartIcon, SparkleIcon } from "@/components/love/HeartIcon";
 import { PhotoFrame } from "@/components/love/PhotoFrame";
 import { Reveal } from "@/components/love/Reveal";
+import { RosePetals } from "@/components/love/RosePetals";
 import { Sparkles } from "@/components/love/Sparkles";
 import { Button } from "@/components/ui/button";
 import { improvements, letter, promises } from "@/content/letter";
-import { photos } from "@/content/photos";
+import { photos, type Photo } from "@/content/photos";
 import { usePageLeave } from "@/hooks/use-page-leave";
 import { cn } from "@/lib/utils";
+import pressedRose from "@/assets/pressed-rose.png";
 import type { CSSProperties } from "react";
 
 export const Route = createFileRoute("/letter")({
@@ -56,33 +59,122 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
   );
 }
 
+/** Tiny tilts so the handwriting feels written by hand, not typeset. */
+const lineTilts = ["-rotate-[0.3deg]", "rotate-[0.2deg]", "-rotate-[0.15deg]", "rotate-[0.3deg]"];
+
 function LoveLetter() {
   return (
-    <article className="paper relative rounded-sm py-16 pl-14 pr-5 font-hand text-[1.4rem] leading-[2.25rem] text-ink sm:pl-16 sm:pr-12 sm:text-[1.6rem]">
-      <span aria-hidden className="tape absolute -left-3 top-4 h-6 w-20 -rotate-[35deg]" />
-      <span aria-hidden className="tape absolute -right-3 bottom-6 h-6 w-20 -rotate-[35deg]" />
-      <div
-        aria-hidden
-        className="absolute -top-7 left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-full bg-love shadow-glow"
-      >
-        <HeartIcon className="size-6 animate-heartbeat text-primary-foreground" />
-      </div>
+    <Reveal effect="unfold">
+      <article className="paper relative -rotate-[0.6deg] px-6 pb-20 pt-16 font-hand text-[1.4rem] leading-[2.05rem] text-ink sm:px-14 sm:pb-24 sm:pt-20 sm:text-[1.65rem] sm:leading-[2.4rem]">
+        {/* Wax seal */}
+        <div
+          aria-hidden
+          className="wax-seal absolute -top-8 left-1/2 grid size-16 -translate-x-1/2 place-items-center"
+        >
+          <HeartIcon className="size-7 animate-heartbeat text-primary-foreground/90" />
+        </div>
+        <span aria-hidden className="tape-cream absolute -left-4 top-6 h-7 w-24 -rotate-[38deg]" />
+        <span aria-hidden className="tape-cream absolute -right-4 top-6 h-7 w-24 rotate-[38deg]" />
 
-      <Reveal>
-        <p className="mb-[2.25rem] text-[1.6rem] font-semibold text-primary sm:text-[1.85rem]">
-          {letter.greeting}
-        </p>
-      </Reveal>
-      {letter.paragraphs.map((p, i) => (
-        <Reveal key={i} delay={60}>
-          <p className="mb-[2.25rem]">{p}</p>
+        <p className="text-right text-lg text-muted-foreground sm:text-xl">{letter.dateLine}</p>
+
+        <Reveal effect="ink">
+          <p className="mt-6 text-[1.85rem] font-semibold text-primary sm:text-[2.2rem]">
+            {letter.greeting}
+          </p>
         </Reveal>
+
+        {letter.paragraphs.map((p, i) => (
+          <Reveal key={i} effect="ink" delay={80}>
+            <p className={cn("mt-5 indent-6 sm:mt-6 sm:indent-10", lineTilts[i % lineTilts.length])}>
+              {p}
+            </p>
+          </Reveal>
+        ))}
+
+        <Reveal effect="ink" className="mt-12 flex flex-col items-end text-right">
+          <p>{letter.signOff}</p>
+          <div className="relative mt-1 pr-2">
+            <p className="signature-draw px-3 text-[3rem] font-bold leading-none text-primary sm:text-[3.6rem]">
+              {letter.signature}
+            </p>
+            <DoodleSwash className="-mt-1 h-5 w-40 sm:w-48" />
+            <DoodleHeart className="absolute -right-8 -top-3 size-8 sm:-right-10 sm:size-10" />
+          </div>
+        </Reveal>
+
+        <Reveal effect="ink" className="mt-12">
+          <p className="max-w-md -rotate-1 text-[1.25rem] leading-snug text-muted-foreground sm:text-[1.45rem]">
+            {letter.postscript}
+          </p>
+        </Reveal>
+
+        {/* Pressed rose tucked into the corner */}
+        <img
+          src={pressedRose}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          width={768}
+          height={1024}
+          className="pointer-events-none absolute -bottom-12 -right-2 w-24 rotate-[28deg] drop-shadow-lg sm:-bottom-16 sm:-right-14 sm:w-40"
+        />
+      </article>
+    </Reveal>
+  );
+}
+
+/*
+ * Scrapbook layout per photo. Phones: overlapping rows above and below the letter.
+ * Desktop: loose columns either side, some overlapping the letter's edge.
+ */
+const leftLayout = [
+  "z-10 mt-3 lg:mt-0 lg:w-full",
+  "z-20 lg:ml-auto lg:-mr-16 lg:w-[86%]",
+  "z-10 mt-5 lg:mt-0 lg:w-[92%]",
+];
+const rightLayout = [
+  "z-20 mt-4 lg:mt-0 lg:-ml-16 lg:w-[86%]",
+  "z-10 lg:ml-auto lg:w-full",
+  "z-20 mt-2 lg:mt-0 lg:-ml-4 lg:w-[90%]",
+];
+
+function PhotoCluster({
+  items,
+  offset,
+  layout,
+  className,
+}: {
+  items: Photo[];
+  offset: number;
+  layout: string[];
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex items-start justify-center lg:flex-col lg:items-start lg:justify-start lg:gap-16",
+        className,
+      )}
+    >
+      {items.map((photo, i) => (
+        <div
+          key={i}
+          className={cn("relative -mx-1.5 w-[37%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0", layout[i])}
+        >
+          <PhotoFrame photo={photo} index={i + offset} />
+        </div>
       ))}
-      <Reveal className="text-right">
-        <p>{letter.signOff}</p>
-        <p className="text-[2.2rem] font-bold text-primary">{letter.signature}</p>
-      </Reveal>
-    </article>
+    </div>
+  );
+}
+
+function ScrapNote({ children, className }: { children: string; className?: string }) {
+  return (
+    <Reveal className={cn("hidden lg:block", className)}>
+      <p className="font-hand text-2xl leading-tight text-rose">{children}</p>
+      <DoodleArrow className="mt-1 h-12 w-20" />
+    </Reveal>
   );
 }
 
@@ -94,8 +186,9 @@ function LetterPage() {
   return (
     <div className="relative min-h-dvh bg-romance">
       <div aria-hidden className="pointer-events-none fixed inset-0">
-        <FloatingHearts count={12} seed={2} />
-        <Sparkles count={12} />
+        <RosePetals count={14} />
+        <FloatingHearts count={8} seed={2} />
+        <Sparkles count={10} />
       </div>
 
       <main className={cn("page-enter relative z-10 pb-24", leaving && "page-leave")}>
@@ -111,26 +204,24 @@ function LetterPage() {
         {/* Scrapbook */}
         <section
           aria-label="Love letter"
-          className="mx-auto mt-14 grid max-w-6xl gap-10 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(0,1fr)] lg:gap-10"
+          className="relative mx-auto mt-14 grid max-w-6xl gap-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(0,1fr)] lg:gap-8"
         >
-          <div className="grid grid-cols-3 gap-3 sm:gap-6 lg:grid-cols-1 lg:gap-14 lg:pt-6">
-            {left.map((photo, i) => (
-              <div key={i} className={cn(i === 1 && "lg:ml-8", i === 2 && "lg:mr-6")}>
-                <PhotoFrame photo={photo} index={i} />
-              </div>
-            ))}
+          <div className="lg:pt-4">
+            <PhotoCluster items={left} offset={0} layout={leftLayout} />
+            <ScrapNote className="mt-14 pl-6">the best chapters start with you</ScrapNote>
           </div>
 
-          <div className="pt-6">
+          <div className="relative z-10 pt-8">
             <LoveLetter />
           </div>
 
-          <div className="grid grid-cols-3 gap-3 sm:gap-6 lg:grid-cols-1 lg:gap-14 lg:pt-40">
-            {right.map((photo, i) => (
-              <div key={i} className={cn(i === 0 && "lg:ml-6", i === 2 && "lg:ml-10")}>
-                <PhotoFrame photo={photo} index={i + 3} />
-              </div>
-            ))}
+          <div className="lg:pt-32">
+            <Reveal className="mb-10 hidden justify-end lg:flex">
+              <span className="tape-stripe -rotate-6 rounded-sm px-4 py-1 font-hand text-2xl text-wine">
+                xoxo
+              </span>
+            </Reveal>
+            <PhotoCluster items={right} offset={3} layout={rightLayout} />
           </div>
         </section>
 

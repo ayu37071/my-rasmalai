@@ -13,17 +13,20 @@ import {
 /** Everything Banti says on the love letter page lives here, so it is easy to edit. */
 
 export const letter = {
+  dateLine: "written late at night, thinking of you",
   greeting: "My dearest Rasmalai,",
   paragraphs: [
-    "I have started this letter more times than I can count, because no words ever felt big enough for what I feel. So I'll just be honest with you — the way you deserve.",
-    "You came into my life so quietly, and somehow made everything softer. Your laugh has become my favourite sound, and your happiness has become one of the things I care about the most.",
-    "Thank you for your patience, your kindness, and for every little moment you have shared with me — even the ordinary ones. They mean more to me than you will ever know.",
-    "I'm not perfect. I have made mistakes, and I'm still learning. But I promise you this: I want to keep learning, keep growing, and keep becoming someone who makes you feel safe, seen and truly cherished.",
-    "I don't want to rush anything. I just want to walk beside you — to grow together, to laugh more, to understand each other better, and to build something gentle and real, one day at a time.",
-    "You are sweeter than any dessert in this world, my Rasmalai — and I mean that with my whole heart.",
+    "I've written and deleted this letter so many times. Every version sounded either too much or not enough. So this time I'm not trying to make it perfect — I'm just going to tell you what's true.",
+    "Somewhere along the way, you stopped being just someone I liked talking to and became the person I want to tell everything to. A good day feels better when I get to share it with you, and a hard day feels lighter the moment I hear from you.",
+    "I love the little things about you — the way your eyes light up when you talk about something you love, the way you care so deeply about the people around you, the way you make the most ordinary moments feel worth remembering.",
+    "I know I'm not perfect. I've said the wrong things sometimes, gone quiet when I should have spoken, and I'm still learning how to be better. But with you, I genuinely want to grow — not to impress you, but because you make me want to be kinder, more patient and more honest.",
+    "I'm not asking for forever all at once. I just want the chance to walk beside you — to listen to you properly, to hold your hand on the days you doubt yourself, to laugh with you until it hurts, and to build something real and gentle together, one day at a time.",
+    "Thank you for your patience with me, your kindness, and every moment you've chosen to share with me. I don't take a single one of them for granted.",
+    "And just so you know — you're sweeter than any rasmalai could ever be. Trust me, I've done my research.",
   ],
-  signOff: "Always yours,",
-  signature: "Banti ❤️",
+  signOff: "With all my heart,",
+  signature: "Banti",
+  postscript: "P.S. Keep scrolling — I wrote down a few promises for you. 💌",
 };
 
 export interface PromiseItem {

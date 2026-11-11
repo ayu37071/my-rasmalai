@@ -3,6 +3,7 @@ import { Camera } from "lucide-react";
 
 import type { Photo } from "@/content/photos";
 import { cn } from "@/lib/utils";
+import { PaperClip } from "./Doodles";
 
 interface PhotoFrameProps {
   photo: Photo;
@@ -10,17 +11,42 @@ interface PhotoFrameProps {
   className?: string;
 }
 
-/** A taped-on polaroid. Shows a soft placeholder until a real photo is added. */
+function Attachment({ type }: { type: Photo["attach"] }) {
+  if (type === "clip") {
+    return <PaperClip className="absolute -top-5 left-5 z-10 h-12 w-5 -rotate-6 sm:h-16 sm:w-6" />;
+  }
+  if (type === "pin") {
+    return (
+      <span
+        aria-hidden
+        className="wax-seal absolute -top-2.5 left-1/2 z-10 size-4 -translate-x-1/2 sm:size-5"
+      />
+    );
+  }
+  if (type === "corners") {
+    return (
+      <>
+        <span aria-hidden className="tape-stripe absolute -left-3 -top-2 h-4 w-12 -rotate-[40deg] sm:h-5 sm:w-16" />
+        <span aria-hidden className="tape-stripe absolute -bottom-2 -right-3 h-4 w-12 -rotate-[40deg] sm:h-5 sm:w-16" />
+      </>
+    );
+  }
+  return (
+    <span
+      aria-hidden
+      className="tape-cream absolute -top-3 left-1/2 h-5 w-14 -translate-x-1/2 -rotate-3 sm:h-6 sm:w-20"
+    />
+  );
+}
+
+/** A polaroid stuck into the scrapbook. Shows a soft placeholder until a real photo is added. */
 export function PhotoFrame({ photo, index, className }: PhotoFrameProps) {
   return (
     <figure
       className={cn("polaroid relative animate-float-soft", className)}
       style={{ "--tilt": `${photo.tilt}deg`, animationDelay: `${index * -1.3}s` } as CSSProperties}
     >
-      <span
-        aria-hidden
-        className="tape absolute -top-3 left-1/2 h-5 w-14 -translate-x-1/2 -rotate-3 sm:h-6 sm:w-20"
-      />
+      <Attachment type={photo.attach} />
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2px]">
         {photo.src ? (
           <img

@@ -2,14 +2,21 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 import { cn } from "@/lib/utils";
 
+const effects = {
+  rise: "reveal",
+  unfold: "reveal-unfold",
+  ink: "reveal-ink",
+} as const;
+
 interface RevealProps {
   children: ReactNode;
   delay?: number;
+  effect?: keyof typeof effects;
   className?: string;
 }
 
-/** Fades and lifts its content in the first time it scrolls into view. */
-export function Reveal({ children, delay = 0, className }: RevealProps) {
+/** Animates its content in the first time it scrolls into view. */
+export function Reveal({ children, delay = 0, effect = "rise", className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -37,7 +44,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
     <div
       ref={ref}
       data-visible={visible}
-      className={cn("reveal", className)}
+      className={cn(effects[effect], className)}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >
       {children}
