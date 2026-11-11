@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All editable wording (letter, promises, improvements) lives in `src/content/letter.ts` and scrapbook photos in `src/content/photos.ts`; pages only render it — keeps personal content easy to customise without touching layout code.
+- The playful NO button's landing spot is chosen by the pure `pickDodgePosition` in `src/lib/dodge.ts` (covered by `src/test/dodge.test.ts`) — it must never cover the YES button or leave the viewport.
+- The site is fully static: no backend, database, auth or paid APIs — it must stay free-static-hosting friendly.

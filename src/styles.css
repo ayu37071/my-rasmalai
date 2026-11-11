@@ -12,24 +12,15 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * "My Rasmalai" design system — blush pink, cream, white and deep red.
+ * Fonts: Cormorant Garamond (display), Caveat (handwriting), Karla (body).
  */
 
 @theme inline {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -57,6 +48,20 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+
+  /* Romance palette */
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-rose: var(--rose);
+  --color-wine: var(--wine);
+  --color-gold: var(--gold);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-ash: var(--ash);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -70,77 +75,82 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+  --animate-float-soft: float-soft 6s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+
+  --cream: oklch(0.975 0.018 75);
+  --blush: oklch(0.9 0.055 8);
+  --blush-deep: oklch(0.8 0.1 6);
+  --rose: oklch(0.62 0.19 10);
+  --wine: oklch(0.38 0.14 15);
+  --gold: oklch(0.8 0.11 80);
+  --paper: oklch(0.985 0.012 85);
+  --paper-line: oklch(0.86 0.04 15 / 55%);
+  --ink: oklch(0.3 0.09 15);
+  --night: oklch(0.16 0 0);
+  --ash: oklch(0.32 0 0);
+
+  --background: var(--cream);
+  --foreground: oklch(0.3 0.08 15);
+  --card: oklch(1 0 0 / 72%);
+  --card-foreground: oklch(0.3 0.08 15);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.3 0.08 15);
+  --primary: oklch(0.47 0.18 18);
+  --primary-foreground: oklch(0.99 0.008 75);
+  --secondary: var(--blush);
+  --secondary-foreground: var(--wine);
+  --muted: oklch(0.94 0.025 20);
+  --muted-foreground: oklch(0.48 0.07 15);
+  --accent: oklch(0.93 0.04 10);
+  --accent-foreground: var(--wine);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.88 0.045 12);
+  --input: oklch(0.88 0.045 12);
+  --ring: var(--rose);
+
+  --gradient-romance:
+    radial-gradient(60% 50% at 15% 10%, oklch(0.92 0.06 5 / 85%), transparent 70%),
+    radial-gradient(50% 45% at 90% 25%, oklch(0.95 0.04 40 / 90%), transparent 70%),
+    radial-gradient(70% 60% at 50% 105%, oklch(0.88 0.08 8 / 70%), transparent 70%),
+    linear-gradient(180deg, var(--cream), oklch(0.96 0.03 15));
+  --gradient-love: linear-gradient(135deg, var(--rose), var(--primary) 55%, var(--wine));
+  --gradient-heading: linear-gradient(100deg, var(--wine), var(--rose) 50%, var(--wine));
+  --gradient-proposal: linear-gradient(
+    130deg,
+    oklch(0.26 0.1 8),
+    oklch(0.42 0.17 12),
+    oklch(0.55 0.2 5),
+    oklch(0.35 0.15 18),
+    oklch(0.26 0.1 8)
+  );
+  --gradient-mourning: radial-gradient(80% 60% at 50% 30%, oklch(0.3 0 0), oklch(0.12 0 0));
+
+  --shadow-soft: 0 20px 50px -20px oklch(0.47 0.18 18 / 35%);
+  --shadow-glow: 0 10px 35px -8px oklch(0.62 0.19 10 / 60%);
+  --shadow-paper: 0 30px 60px -30px oklch(0.38 0.14 15 / 45%), 0 2px 6px oklch(0.38 0.14 15 / 10%);
+  --shadow-polaroid: 0 14px 30px -14px oklch(0.38 0.14 15 / 45%);
+
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
@@ -148,8 +158,399 @@
     border-color: var(--color-border);
   }
 
+  html {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--blush-deep);
+    color: var(--wine);
+  }
+}
+
+/* ---------- Surfaces ---------- */
+
+@utility bg-romance {
+  background: var(--gradient-romance);
+}
+
+@utility bg-proposal {
+  background: var(--gradient-proposal);
+  background-size: 300% 300%;
+  animation: gradient-shift 16s ease-in-out infinite;
+}
+
+@utility bg-mourning {
+  background: var(--gradient-mourning);
+}
+
+@utility bg-love {
+  background: var(--gradient-love);
+}
+
+@utility text-gradient-love {
+  background: var(--gradient-heading);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@utility glass-card {
+  background: var(--card);
+  border: 1px solid oklch(1 0 0 / 70%);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility glass-dark {
+  background: oklch(1 0 0 / 8%);
+  border: 1px solid oklch(1 0 0 / 18%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Ruled love-letter paper */
+@utility paper {
+  --line: 2.25rem;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 2.6rem, oklch(0.62 0.19 10 / 35%) 2.6rem, oklch(0.62 0.19 10 / 35%) calc(2.6rem + 1.5px), transparent calc(2.6rem + 1.5px)),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--paper-line) calc(var(--line) - 1px), var(--paper-line) var(--line));
+  background-position: 0 0, 0 1.1rem;
+  box-shadow: var(--shadow-paper);
+}
+
+@utility polaroid {
+  background: oklch(1 0 0);
+  padding: 0.6rem 0.6rem 0;
+  box-shadow: var(--shadow-polaroid);
+  border-radius: 4px;
+}
+
+@utility tape {
+  background: oklch(0.93 0.05 15 / 70%);
+  box-shadow: 0 1px 2px oklch(0.38 0.14 15 / 15%);
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- Page transitions ---------- */
+
+@utility page-enter {
+  animation: page-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility page-leave {
+  animation: page-leave 0.5s ease-in forwards;
+  pointer-events: none;
+}
+
+@utility view-enter {
+  animation: page-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal: [data-visible] toggled by <Reveal> */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Progress bar that fills once revealed */
+@utility grow-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  [data-visible="true"] & {
+    transform: scaleX(var(--grow, 0.6));
+  }
+}
+
+/* ---------- Floating decorations ---------- */
+
+@utility floating-heart {
+  position: absolute;
+  bottom: -12vh;
+  animation: float-up var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+  & > * {
+    animation: sway var(--sway, 4s) ease-in-out infinite alternate;
+  }
+}
+
+@utility sparkle {
+  position: absolute;
+  animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@utility burst-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: burst var(--dur, 1.4s) cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+
+@utility burst-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  border: 3px solid var(--blush);
+  animation: ring 1s ease-out forwards;
+}
+
+@utility heart-half-left {
+  clip-path: polygon(0 0, 52% 0, 44% 22%, 56% 42%, 44% 62%, 54% 82%, 50% 100%, 0 100%);
+  animation: break-left 2.4s cubic-bezier(0.5, 0, 0.3, 1) 0.4s forwards;
+}
+
+@utility heart-half-right {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 50% 100%, 54% 82%, 44% 62%, 56% 42%, 44% 22%);
+  animation: break-right 2.4s cubic-bezier(0.5, 0, 0.3, 1) 0.4s forwards;
+}
+
+@utility dodge-move {
+  transition:
+    left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.2s ease;
+}
+
+@utility mono-fade {
+  transition: filter 1.6s ease;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.98);
+    filter: blur(6px);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--alpha, 0.7);
+  }
+  85% {
+    opacity: var(--alpha, 0.7);
+  }
+  100% {
+    transform: translateY(-125vh) rotate(var(--rot, 30deg));
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway-x, 18px) * -1));
+  }
+  to {
+    transform: translateX(var(--sway-x, 18px));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.14);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot, 90deg));
+    opacity: 0;
+  }
+}
+
+@keyframes ring {
+  from {
+    width: 0;
+    height: 0;
+    opacity: 0.9;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    width: 420px;
+    height: 420px;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes break-left {
+  0% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+  20% {
+    transform: translateX(2px) rotate(2deg);
+  }
+  28% {
+    transform: none;
+  }
+  100% {
+    transform: translate(-14px, 10px) rotate(-14deg);
+  }
+}
+
+@keyframes break-right {
+  0% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(2px) rotate(2deg);
+  }
+  20% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+  28% {
+    transform: none;
+  }
+  100% {
+    transform: translate(14px, 16px) rotate(16deg);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .floating-heart,
+  .sparkle {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
