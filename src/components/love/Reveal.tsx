@@ -6,6 +6,7 @@ const effects = {
   rise: "reveal",
   unfold: "reveal-unfold",
   ink: "reveal-ink",
+  card: "reveal-card",
 } as const;
 
 interface RevealProps {
@@ -13,10 +14,11 @@ interface RevealProps {
   delay?: number;
   effect?: keyof typeof effects;
   className?: string;
+  style?: CSSProperties;
 }
 
 /** Animates its content in the first time it scrolls into view. */
-export function Reveal({ children, delay = 0, effect = "rise", className }: RevealProps) {
+export function Reveal({ children, delay = 0, effect = "rise", className, style }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -34,7 +36,8 @@ export function Reveal({ children, delay = 0, effect = "rise", className }: Reve
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      // threshold 0 so very tall blocks (the letter) still reveal on short screens
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -45,7 +48,7 @@ export function Reveal({ children, delay = 0, effect = "rise", className }: Reve
       ref={ref}
       data-visible={visible}
       className={cn(effects[effect], className)}
-      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      style={{ "--reveal-delay": `${delay}ms`, ...style } as CSSProperties}
     >
       {children}
     </div>

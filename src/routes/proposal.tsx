@@ -1,10 +1,11 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useState, type MouseEvent } from "react";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 
 import { BrokenHeart } from "@/components/love/BrokenHeart";
 import { FloatingHearts } from "@/components/love/FloatingHearts";
 import { HeartBurst } from "@/components/love/HeartBurst";
 import { HeartIcon } from "@/components/love/HeartIcon";
+import { PageVeil } from "@/components/love/PageVeil";
 import { Sparkles } from "@/components/love/Sparkles";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -43,13 +44,17 @@ function ProposalPage() {
     setBursts([
       { x: r.left + r.width / 2, y: r.top + r.height / 2, key },
       { x: window.innerWidth / 2, y: window.innerHeight * 0.3, key: key + 1 },
+      { x: window.innerWidth * 0.2, y: window.innerHeight * 0.55, key: key + 2 },
+      { x: window.innerWidth * 0.8, y: window.innerHeight * 0.5, key: key + 3 },
     ]);
     setAnswer("yes");
     window.scrollTo({ top: 0 });
+    navigator.vibrate?.([30, 40, 60]);
   };
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-proposal text-cream">
+      <PageVeil mode="enter" tone="deep" />
       {/* Black & white veil for the "no" answer */}
       <div
         aria-hidden
@@ -60,16 +65,19 @@ function ProposalPage() {
       />
 
       <div className={cn("mono-fade relative min-h-dvh", answer === "no" && "grayscale")}>
-        {answer !== "no" && (
-          <FloatingHearts
-            key={answer}
-            tone="dark"
-            count={answer === "yes" ? 42 : 18}
-            speed={answer === "yes" ? 1.8 : 1}
-            seed={answer === "yes" ? 9 : 3}
-          />
-        )}
-        {answer !== "no" && <Sparkles tone="dark" count={answer === "yes" ? 24 : 14} />}
+        {/* Hearts stay for "no" but slowly fade to grey with everything else */}
+        <div
+          className={cn(
+            "absolute inset-0 transition-opacity duration-[2000ms]",
+            answer === "no" && "opacity-25",
+          )}
+        >
+          <FloatingHearts tone="dark" count={18} seed={3} />
+          {answer === "yes" && (
+            <FloatingHearts tone="dark" count={26} speed={1.8} seed={9} className="view-enter" />
+          )}
+          {answer !== "no" && <Sparkles tone="dark" count={answer === "yes" ? 24 : 14} />}
+        </div>
 
         <main className="page-enter relative z-10 flex min-h-dvh items-center justify-center px-5 py-16">
           {answer === "ask" && <AskView onYes={sayYes} onNo={() => setAnswer("no")} />}
@@ -79,7 +87,14 @@ function ProposalPage() {
       </div>
 
       {bursts.map((b, i) => (
-        <HeartBurst key={b.key} x={b.x} y={b.y} delay={i * 350} count={i === 0 ? 36 : 28} />
+        <HeartBurst
+          key={b.key}
+          x={b.x}
+          y={b.y}
+          delay={i === 0 ? 0 : 250 + i * 220}
+          count={i === 0 ? 40 : 22}
+          flash={i === 0}
+        />
       ))}
     </div>
   );
@@ -124,14 +139,23 @@ function YesView() {
       <h1 className="font-display text-[2.4rem] font-semibold leading-[1.1] sm:text-6xl">
         YOU JUST MADE YOUR BANTI THE HAPPIEST PERSON! ❤️
       </h1>
-      <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-cream/85 sm:text-xl">
+      <p
+        style={{ "--late": "0.6s" } as CSSProperties}
+        className="fade-late mx-auto mt-8 max-w-xl text-lg leading-relaxed text-cream/85 sm:text-xl"
+      >
         Thank you for giving us a chance, My Rasmalai. Here's to all the beautiful memories waiting
         for us.
       </p>
-      <p className="mt-10 font-hand text-4xl text-blush sm:text-5xl">Forever your Banti. 💌</p>
+      <p
+        style={{ "--late": "1.1s" } as CSSProperties}
+        className="fade-late mt-10 font-hand text-4xl text-blush sm:text-5xl"
+      >
+        Forever your Banti. 💌
+      </p>
       <Link
         to="/"
-        className="mt-14 inline-block text-sm tracking-wide text-cream/60 underline-offset-4 transition-colors hover:text-cream hover:underline"
+        style={{ "--late": "1.8s" } as CSSProperties}
+        className="fade-late mt-14 inline-block text-sm tracking-wide text-cream/60 underline-offset-4 transition-colors hover:text-cream hover:underline"
       >
         Relive it from the beginning
       </Link>
@@ -143,12 +167,13 @@ function NoView() {
   return (
     <div role="status" className="view-enter mx-auto max-w-xl text-center">
       <BrokenHeart />
-      <p className="mt-12 font-display text-3xl font-medium leading-snug sm:text-4xl">
+      <p className="fade-late mt-12 font-display text-3xl font-medium leading-snug sm:text-4xl">
         Thank you for reading my little confession, My Rasmalai. ❤️
       </p>
       <Link
         to="/"
-        className="mt-14 inline-block text-sm tracking-wide text-cream/60 underline-offset-4 transition-colors hover:text-cream hover:underline"
+        style={{ "--late": "3.2s" } as CSSProperties}
+        className="fade-late mt-14 inline-block text-sm tracking-wide text-cream/60 underline-offset-4 transition-colors hover:text-cream hover:underline"
       >
         Back to the beginning
       </Link>

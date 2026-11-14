@@ -34,3 +34,5 @@ use the editor.
 - All editable wording (letter, promises, improvements) lives in `src/content/letter.ts` and scrapbook photos in `src/content/photos.ts`; pages only render it — keeps personal content easy to customise without touching layout code.
 - The playful NO button's landing spot is chosen by the pure `pickDodgePosition` in `src/lib/dodge.ts` (covered by `src/test/dodge.test.ts`) — it must never cover the YES button or leave the viewport.
 - The site is fully static: no backend, database, auth or paid APIs — it must stay free-static-hosting friendly.
+- Page-to-page navigation goes through `usePageLeave` (preloads the next page, plays the leave animation, shows `PageVeil`) — keep transitions consistent and instant to load.
+- Animations must stay compositor-friendly (transform/opacity only; no animated width/height/background-position/blur on large areas) and every new animated class must be listed in the reduced-motion block in `src/styles.css`.

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DoodleArrow, DoodleHeart, DoodleSwash } from "@/components/love/Doodles";
 import { FloatingHearts } from "@/components/love/FloatingHearts";
 import { HeartIcon, SparkleIcon } from "@/components/love/HeartIcon";
+import { PageVeil } from "@/components/love/PageVeil";
 import { PhotoFrame } from "@/components/love/PhotoFrame";
 import { Reveal } from "@/components/love/Reveal";
 import { RosePetals } from "@/components/love/RosePetals";
@@ -179,12 +180,14 @@ function ScrapNote({ children, className }: { children: string; className?: stri
 }
 
 function LetterPage() {
-  const { leaving, go } = usePageLeave();
+  const { leaving, veilTone, go } = usePageLeave("/proposal");
   const left = photos.slice(0, 3);
   const right = photos.slice(3, 6);
 
   return (
     <div className="relative min-h-dvh bg-romance">
+      <PageVeil mode="enter" />
+      {veilTone && <PageVeil mode="leave" tone={veilTone} />}
       <div aria-hidden className="pointer-events-none fixed inset-0">
         <RosePetals count={14} />
         <FloatingHearts count={8} seed={2} />
@@ -230,11 +233,23 @@ function LetterPage() {
           <SectionHeading eyebrow="from my heart to yours" title="Things I Promise to Do for You ❤️" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p, i) => (
-              <Reveal key={p.title} delay={(i % 4) * 90}>
-                <div className="glass-card group h-full rounded-3xl p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-glow">
+              <Reveal
+                key={p.title}
+                effect="card"
+                className="h-full"
+                style={
+                  {
+                    "--delay-sm": `${(i % 2) * 110}ms`,
+                    "--delay-lg": `${(i % 4) * 110}ms`,
+                  } as CSSProperties
+                }
+              >
+                <div className="glass-card group h-full rounded-3xl p-6 transition-[translate,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-glow">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-blush text-primary transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
-                      <p.icon className="size-6" strokeWidth={1.75} />
+                    <span className="pop-in inline-block">
+                      <span className="grid size-12 place-items-center rounded-2xl bg-blush text-primary transition-[rotate,scale] duration-500 group-hover:rotate-6 group-hover:scale-110">
+                        <p.icon className="size-6" strokeWidth={1.75} />
+                      </span>
                     </span>
                     <span className="font-display text-3xl italic text-blush-deep">
                       {String(i + 1).padStart(2, "0")}

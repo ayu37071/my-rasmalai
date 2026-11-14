@@ -1,26 +1,40 @@
-import { useNavigate } from "@tanstack/react-router";
-import { useCallback, useRef, useState } from "react";
+import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import type { VeilTone } from "@/components/love/PageVeil";
 
 type PagePath = "/" | "/letter" | "/proposal";
 
-/** Plays the page "leave" animation, then navigates. Instant when reduced motion is on. */
-export function usePageLeave() {
+const toneFor: Record<PagePath, VeilTone> = { "/": "blush", "/letter": "blush", "/proposal": "deep" };
+
+/**
+ * Plays the page "leave" animation (content fades, a soft veil covers the screen), then navigates.
+ * The next page is preloaded up front so the switch is instant. No delay with reduced motion.
+ */
+export function usePageLeave(next?: PagePath) {
   const navigate = useNavigate();
-  const [leaving, setLeaving] = useState(false);
+  const router = useRouter();
+  const [leaving, setLeaving] = useState<VeilTone | null>(null);
   const busy = useRef(false);
+
+  useEffect(() => {
+    if (next) router.preloadRoute({ to: next }).catch(() => {});
+  }, [next, router]);
 
   const go = useCallback(
     (to: PagePath) => {
       if (busy.current) return;
       busy.current = true;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setLeaving(true);
+      setLeaving(toneFor[to]);
       window.setTimeout(() => {
-        navigate({ to });
-      }, reduce ? 0 : 480);
+        navigate({ to }).finally(() => {
+          busy.current = false;
+        });
+      }, reduce ? 0 : 520);
     },
     [navigate],
   );
 
-  return { leaving, go };
+  return { leaving: leaving !== null, veilTone: leaving, go };
 }

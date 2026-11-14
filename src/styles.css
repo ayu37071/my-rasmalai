@@ -211,6 +211,10 @@
   }
 }
 
+@utility bg-proposal-flat {
+  background: var(--gradient-proposal);
+}
+
 @utility bg-mourning {
   background: var(--gradient-mourning);
 }

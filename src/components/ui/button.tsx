@@ -16,11 +16,11 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        love: "rounded-full bg-love font-semibold tracking-wide text-primary-foreground shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:brightness-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        love: "sheen glow-pulse rounded-full bg-love font-semibold tracking-wide text-primary-foreground shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:brightness-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         blush:
           "rounded-full border border-blush-deep bg-card font-semibold tracking-wide text-wine shadow-sm backdrop-blur transition-all duration-300 hover:bg-blush focus-visible:ring-2 focus-visible:ring-rose",
         cream:
-          "rounded-full bg-cream font-bold tracking-wide text-wine shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.04] hover:bg-paper active:scale-95 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-wine",
+          "sheen glow-pulse rounded-full bg-cream font-bold tracking-wide text-wine shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.04] hover:bg-paper active:scale-95 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-wine",
         veil: "rounded-full border border-cream/50 bg-cream/5 font-semibold tracking-wide text-cream backdrop-blur transition-all duration-300 hover:bg-cream/15 active:scale-95 focus-visible:ring-2 focus-visible:ring-cream",
       },
       size: {
