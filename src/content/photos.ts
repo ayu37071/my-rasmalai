@@ -27,7 +27,7 @@ export interface Photo {
 }
 
 export const photos: Photo[] = [
-  { src: p1.url, alt: "where it all began", caption: "where it all began", tilt: -6, attach: "tape" },
+  { src: p1.url, alt: "my sweetheart", caption: "my sweetheart", tilt: -6, attach: "tape" },
   { src: p2.url, alt: "that smile of yours", caption: "that smile of yours", tilt: 5, attach: "clip" },
   { src: p3.url, alt: "us, being silly", caption: "us, being silly", tilt: -3, attach: "corners" },
   { src: p4.url, alt: "my favourite view", caption: "my favourite view", tilt: 6, attach: "pin" },
