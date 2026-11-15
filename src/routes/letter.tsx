@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { DoodleHeart, DoodleSwash } from "@/components/love/Doodles";
+import { DoodleArrow, DoodleHeart, DoodleSwash } from "@/components/love/Doodles";
 import { FloatingHearts } from "@/components/love/FloatingHearts";
 import { HeartIcon, SparkleIcon } from "@/components/love/HeartIcon";
 import { PageVeil } from "@/components/love/PageVeil";
@@ -10,11 +10,11 @@ import { RosePetals } from "@/components/love/RosePetals";
 import { Sparkles } from "@/components/love/Sparkles";
 import { Button } from "@/components/ui/button";
 import { improvements, letter, promises } from "@/content/letter";
-import { photos } from "@/content/photos";
+import { photos, type Photo } from "@/content/photos";
 import { usePageLeave } from "@/hooks/use-page-leave";
 import { cn } from "@/lib/utils";
 import pressedRose from "@/assets/pressed-rose.png";
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 
 export const Route = createFileRoute("/letter")({
   head: () => ({
@@ -86,14 +86,11 @@ function LoveLetter() {
         </Reveal>
 
         {letter.paragraphs.map((p, i) => (
-          <Fragment key={i}>
-            <Reveal effect="ink" delay={80}>
-              <p className={cn("mt-5 indent-6 sm:mt-6 sm:indent-10", lineTilts[i % lineTilts.length])}>
-                {p}
-              </p>
-            </Reveal>
-            {i % 2 === 1 && <PhotoPair pairIndex={(i - 1) / 2} />}
-          </Fragment>
+          <Reveal key={i} effect="ink" delay={80}>
+            <p className={cn("mt-5 indent-6 sm:mt-6 sm:indent-10", lineTilts[i % lineTilts.length])}>
+              {p}
+            </p>
+          </Reveal>
         ))}
 
         <Reveal effect="ink" className="mt-12 flex flex-col items-end text-right">
@@ -128,28 +125,68 @@ function LoveLetter() {
   );
 }
 
-/** A pair of polaroids tucked between two paragraphs of the letter. */
-function PhotoPair({ pairIndex }: { pairIndex: number }) {
-  const pair = photos.slice(pairIndex * 2, pairIndex * 2 + 2);
-  if (pair.length === 0) return null;
+/*
+ * Scrapbook layout per photo. Phones: overlapping rows above and below the letter.
+ * Desktop: loose columns either side, some overlapping the letter's edge.
+ */
+const leftLayout = [
+  "z-10 mt-3 lg:mt-0 lg:w-full",
+  "z-20 lg:ml-auto lg:-mr-16 lg:w-[86%]",
+  "z-10 mt-5 lg:mt-0 lg:w-[92%]",
+  "z-20 lg:ml-auto lg:-mr-12 lg:w-[88%]",
+  "z-10 mt-4 lg:mt-0 lg:w-[94%]",
+];
+const rightLayout = [
+  "z-20 mt-4 lg:mt-0 lg:-ml-16 lg:w-[86%]",
+  "z-10 lg:ml-auto lg:w-full",
+  "z-20 mt-2 lg:mt-0 lg:-ml-4 lg:w-[90%]",
+  "z-10 lg:ml-auto lg:w-[94%]",
+  "z-20 mt-3 lg:mt-0 lg:-ml-12 lg:w-[88%]",
+];
+
+function PhotoCluster({
+  items,
+  offset,
+  layout,
+  className,
+}: {
+  items: Photo[];
+  offset: number;
+  layout: string[];
+  className?: string;
+}) {
   return (
-    <Reveal effect="card" className="mt-9 sm:mt-12">
-      <div className="flex items-start justify-center gap-3 sm:-mx-12 sm:gap-8">
-        {pair.map((photo, j) => (
-          <PhotoFrame
-            key={j}
-            photo={photo}
-            index={pairIndex * 2 + j}
-            className="w-[47%] sm:w-[44%]"
-          />
-        ))}
-      </div>
+    <div
+      className={cn(
+        "flex flex-wrap items-start justify-center gap-y-6 lg:flex-nowrap lg:flex-col lg:items-start lg:justify-start lg:gap-16",
+        className,
+      )}
+    >
+      {items.map((photo, i) => (
+        <div
+          key={i}
+          className={cn("relative -mx-1.5 w-[46%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0", layout[i])}
+        >
+          <PhotoFrame photo={photo} index={i + offset} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ScrapNote({ children, className }: { children: string; className?: string }) {
+  return (
+    <Reveal className={cn("hidden lg:block", className)}>
+      <p className="font-hand text-2xl leading-tight text-rose">{children}</p>
+      <DoodleArrow className="mt-1 h-12 w-20" />
     </Reveal>
   );
 }
 
 function LetterPage() {
   const { leaving, veilTone, go } = usePageLeave("/proposal");
+  const left = photos.slice(0, Math.ceil(photos.length / 2));
+  const right = photos.slice(Math.ceil(photos.length / 2));
 
   return (
     <div className="relative min-h-dvh bg-romance">
@@ -171,9 +208,28 @@ function LetterPage() {
           <Ornament />
         </header>
 
-        {/* Letter with photos tucked between the paragraphs */}
-        <section aria-label="Love letter" className="relative mx-auto mt-14 max-w-3xl px-5">
-          <LoveLetter />
+        {/* Scrapbook */}
+        <section
+          aria-label="Love letter"
+          className="relative mx-auto mt-14 grid max-w-6xl gap-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(0,1fr)] lg:gap-8"
+        >
+          <div className="lg:pt-4">
+            <PhotoCluster items={left} offset={0} layout={leftLayout} />
+            <ScrapNote className="mt-14 pl-6">the best chapters start with you</ScrapNote>
+          </div>
+
+          <div className="relative z-10 pt-8">
+            <LoveLetter />
+          </div>
+
+          <div className="lg:pt-32">
+            <Reveal className="mb-10 hidden justify-end lg:flex">
+              <span className="tape-stripe -rotate-6 rounded-sm px-4 py-1 font-hand text-2xl text-wine">
+                xoxo
+              </span>
+            </Reveal>
+            <PhotoCluster items={right} offset={left.length} layout={rightLayout} />
+          </div>
         </section>
 
         {/* Promises */}
