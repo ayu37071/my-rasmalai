@@ -133,11 +133,15 @@ const leftLayout = [
   "z-10 mt-3 lg:mt-0 lg:w-full",
   "z-20 lg:ml-auto lg:-mr-16 lg:w-[86%]",
   "z-10 mt-5 lg:mt-0 lg:w-[92%]",
+  "z-20 lg:ml-auto lg:-mr-12 lg:w-[88%]",
+  "z-10 mt-4 lg:mt-0 lg:w-[94%]",
 ];
 const rightLayout = [
   "z-20 mt-4 lg:mt-0 lg:-ml-16 lg:w-[86%]",
   "z-10 lg:ml-auto lg:w-full",
   "z-20 mt-2 lg:mt-0 lg:-ml-4 lg:w-[90%]",
+  "z-10 lg:ml-auto lg:w-[94%]",
+  "z-20 mt-3 lg:mt-0 lg:-ml-12 lg:w-[88%]",
 ];
 
 function PhotoCluster({
@@ -154,14 +158,14 @@ function PhotoCluster({
   return (
     <div
       className={cn(
-        "flex items-start justify-center lg:flex-col lg:items-start lg:justify-start lg:gap-16",
+        "flex flex-wrap items-start justify-center gap-y-6 lg:flex-nowrap lg:flex-col lg:items-start lg:justify-start lg:gap-16",
         className,
       )}
     >
       {items.map((photo, i) => (
         <div
           key={i}
-          className={cn("relative -mx-1.5 w-[37%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0", layout[i])}
+          className={cn("relative -mx-1.5 w-[46%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0", layout[i])}
         >
           <PhotoFrame photo={photo} index={i + offset} />
         </div>
@@ -224,7 +228,7 @@ function LetterPage() {
                 xoxo
               </span>
             </Reveal>
-            <PhotoCluster items={right} offset={3} layout={rightLayout} />
+            <PhotoCluster items={right} offset={left.length} layout={rightLayout} />
           </div>
         </section>
 
