@@ -181,8 +181,8 @@ function ScrapNote({ children, className }: { children: string; className?: stri
 
 function LetterPage() {
   const { leaving, veilTone, go } = usePageLeave("/proposal");
-  const left = photos.slice(0, 3);
-  const right = photos.slice(3, 6);
+  const left = photos.slice(0, Math.ceil(photos.length / 2));
+  const right = photos.slice(Math.ceil(photos.length / 2));
 
   return (
     <div className="relative min-h-dvh bg-romance">
