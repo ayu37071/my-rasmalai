@@ -165,7 +165,10 @@ function PhotoCluster({
       {items.map((photo, i) => (
         <div
           key={i}
-          className={cn("relative -mx-1.5 w-[46%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0", layout[i])}
+          className={cn(
+            "relative -mx-1.5 w-[46%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0",
+            layout[i % layout.length],
+          )}
         >
           <PhotoFrame photo={photo} index={i + offset} />
         </div>
