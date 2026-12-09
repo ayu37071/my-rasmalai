@@ -49,4 +49,10 @@ export const photos: Photo[] = [
   { src: p14.url, alt: "café selfie on the phone screen", caption: "picture perfect", tilt: 6, attach: "clip" },
   { src: p15.url, alt: "us on the grass", caption: "my favourite person", tilt: -4, attach: "corners" },
   { src: p16.url, alt: "you being shy", caption: "my shy one", tilt: 3, attach: "tape" },
-];
+].map((photo, index) => ({
+  ...photo,
+  attach: photo.attach as Photo["attach"],
+  src: import.meta.env.BASE_URL === "/my-rasmalai/"
+    ? `${import.meta.env.BASE_URL}photos/us-${index + 1}.jpg`
+    : photo.src,
+}));

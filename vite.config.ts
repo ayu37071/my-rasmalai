@@ -8,11 +8,35 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { photoBytes } from "./scripts/photo-bytes.mjs";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
-});
+export default (env: Parameters<ReturnType<typeof defineConfig>>[0]) => {
+  const githubPages = env.command === "build" && env.mode !== "development";
+
+  return defineConfig({
+    vite: {
+      base: githubPages ? "/my-rasmalai/" : "/",
+      plugins: githubPages ? [{
+        name: "portable-scrapbook-photos",
+        generateBundle() {
+          if (this.environment.name !== "client") return;
+          for (const [filename, encoded] of Object.entries(photoBytes)) {
+            this.emitFile({ type: "asset", fileName: `photos/${filename}`, source: Buffer.from(encoded, "base64") });
+          }
+        },
+      }] : [],
+    },
+    ...(githubPages
+      ? { nitro: { preset: "node-server", output: { dir: ".output", publicDir: "dist/client" } } }
+      : {}),
+    tanstackStart: {
+      server: { entry: "server" },
+      ...(githubPages
+        ? {
+            pages: [{ path: "/" }, { path: "/letter" }, { path: "/proposal" }],
+            prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false, concurrency: 2 },
+          }
+        : {}),
+    },
+  })(env);
+};

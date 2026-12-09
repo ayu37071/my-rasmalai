@@ -27,3 +27,32 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Free GitHub Pages hosting
+
+The site will be at `https://YOUR-GITHUB-USERNAME.github.io/my-rasmalai/`.
+
+### One-time setup on GitHub
+
+1. Open **my-rasmalai**. Free Pages on GitHub Free requires a **public** repository.
+   Anyone can read a public repository, including your letter and photos;
+   choose this only if you are comfortable making them public.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. Open **Actions → Deploy to GitHub Pages → Run workflow**, select **main**,
+   and click **Run workflow**. Future pushes to **main** deploy automatically.
+5. Once the workflow is green, return to **Settings → Pages** to open the site.
+
+No custom secrets, environment variables, paid APIs, or running backend are needed.
+GitHub supplies the workflow permissions automatically. Free hosting is subject
+to GitHub's Pages and Actions usage limits.
+
+### Static export
+
+`bun run build:pages` restores the original photographs, uses the Vite base
+`/my-rasmalai/`, prerenders all three pages, and exports only static files to **dist**.
+The workflow deploys **dist**, not the server bundle. Fonts continue using the
+same free Google Fonts stylesheets. The normal Lovable preview stays unchanged.
+
+Portable photo byte sources preserve all sixteen photographs so GitHub needs no
+access to Lovable's protected preview or private storage credentials.

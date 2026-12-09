@@ -1,0 +1,1 @@
+export const photoBytes: Record<string, string>;
