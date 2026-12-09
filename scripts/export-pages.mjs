@@ -1,14 +1,18 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
-// TanStack SPA mode emits one client-rendered shell. Copy it to each route so
-// GitHub Pages can serve direct visits and refreshes without a server rewrite.
+// Prefer TanStack's SPA shell when present; otherwise use the generated root
+// HTML entry. GitHub Pages serves the same client app for each app route.
 const source = "dist/client";
 const staging = ".output/github-pages";
-const shellPath = `${source}/_shell.html`;
-const shell = await readFile(shellPath, "utf8");
+let shell;
+try {
+  shell = await readFile(`${source}/_shell.html`, "utf8");
+} catch {
+  shell = await readFile(`${source}/index.html`, "utf8");
+}
 
 if (!shell.includes("/my-rasmalai/")) {
-  throw new Error("The SPA shell is missing the GitHub Pages repository base path.");
+  throw new Error("The HTML entry is missing the GitHub Pages repository base path.");
 }
 
 await rm(staging, { recursive: true, force: true });
@@ -24,4 +28,4 @@ for (const route of ["index.html", "letter/index.html", "proposal/index.html", "
 await rm("dist", { recursive: true, force: true });
 await cp(staging, "dist", { recursive: true });
 await writeFile("dist/.nojekyll", "");
-console.log("Exported the SPA shell for all three routes and preserved static assets in dist.");
+console.log("Exported the client app for all three routes and preserved static assets in dist.");
