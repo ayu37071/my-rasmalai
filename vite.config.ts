@@ -27,7 +27,7 @@ export default (env: Parameters<ReturnType<typeof defineConfig>>[0]) => {
       }] : [],
     },
     ...(githubPages
-      ? { nitro: { preset: "node-server", output: { dir: ".output", publicDir: "dist/client" } } }
+      ? { nitro: { preset: "github_pages" } }
       : {}),
     tanstackStart: {
       server: { entry: "server" },
