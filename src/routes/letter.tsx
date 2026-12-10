@@ -9,7 +9,7 @@ import { Reveal } from "@/components/love/Reveal";
 import { RosePetals } from "@/components/love/RosePetals";
 import { Sparkles } from "@/components/love/Sparkles";
 import { Button } from "@/components/ui/button";
-import { improvements, letter, promises } from "@/content/letter";
+import { improvements, letter, promises, scrapbook } from "@/content/letter";
 import { photos, type Photo } from "@/content/photos";
 import { usePageLeave } from "@/hooks/use-page-leave";
 import { cn } from "@/lib/utils";
@@ -63,10 +63,10 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
 /** Tiny tilts so the handwriting feels written by hand, not typeset. */
 const lineTilts = ["-rotate-[0.3deg]", "rotate-[0.2deg]", "-rotate-[0.15deg]", "rotate-[0.3deg]"];
 
-function LoveLetter() {
+function LoveLetter({ onProposal }: { onProposal: () => void }) {
   return (
     <Reveal effect="unfold">
-      <article className="paper relative -rotate-[0.6deg] px-6 pb-20 pt-16 font-hand text-[1.4rem] leading-[2.05rem] text-ink sm:px-14 sm:pb-24 sm:pt-20 sm:text-[1.65rem] sm:leading-[2.4rem]">
+      <article className="paper scrapbook-paper relative px-6 pb-12 pt-14 font-hand text-[1.4rem] leading-[2.05rem] text-ink sm:px-10 sm:pt-16 sm:text-[1.5rem] sm:leading-[2.2rem] xl:px-14">
         {/* Wax seal */}
         <div
           aria-hidden
@@ -100,9 +100,23 @@ function LoveLetter() {
               {letter.signature}
             </p>
             <DoodleSwash className="-mt-1 h-5 w-40 sm:w-48" />
-            <DoodleHeart className="absolute -right-8 -top-3 size-8 sm:-right-10 sm:size-10" />
+            <DoodleHeart className="absolute -left-5 -top-4 size-7 sm:-left-8 sm:size-9" />
           </div>
         </Reveal>
+
+        <section aria-label="One last thing" className="relative z-10 mt-10 border-t border-paper-line pt-8 text-center">
+          <Reveal>
+            <HeartIcon className="mx-auto size-6 animate-heartbeat text-rose" />
+            <p className="mt-4 font-display text-2xl font-medium italic leading-snug text-wine">
+              There is just one last thing I wanna ask of you...
+            </p>
+            <div className="mt-6 flex justify-center">
+              <Button variant="love" size="xl" className="rounded-full" onClick={onProposal}>
+                WANNA KNOW? 💗
+              </Button>
+            </div>
+          </Reveal>
+        </section>
 
         <Reveal effect="ink" className="mt-12">
           <p className="max-w-md -rotate-1 text-[1.25rem] leading-snug text-muted-foreground sm:text-[1.45rem]">
@@ -118,7 +132,7 @@ function LoveLetter() {
           loading="lazy"
           width={768}
           height={1024}
-          className="pointer-events-none absolute -bottom-12 -right-2 w-24 rotate-[28deg] drop-shadow-lg sm:-bottom-16 sm:-right-14 sm:w-40"
+          className="pointer-events-none absolute -bottom-10 -right-2 w-20 rotate-[28deg] drop-shadow-lg sm:-bottom-12 sm:-right-6 sm:w-28"
         />
       </article>
     </Reveal>
@@ -126,22 +140,20 @@ function LoveLetter() {
 }
 
 /*
- * Scrapbook layout per photo. Phones: overlapping rows above and below the letter.
- * Desktop: loose columns either side, some overlapping the letter's edge.
+ * Desktop galleries frame the paper without crossing its text. On smaller
+ * screens the readable letter leads, followed by two-column photo groups.
  */
 const leftLayout = [
-  "z-10 mt-3 lg:mt-0 lg:w-full",
-  "z-20 lg:ml-auto lg:-mr-16 lg:w-[86%]",
-  "z-10 mt-5 lg:mt-0 lg:w-[92%]",
-  "z-20 lg:ml-auto lg:-mr-12 lg:w-[88%]",
-  "z-10 mt-4 lg:mt-0 lg:w-[94%]",
+  "min-[900px]:w-[94%] min-[900px]:self-start",
+  "min-[900px]:w-[86%] min-[900px]:self-end",
+  "min-[900px]:w-full",
+  "min-[900px]:w-[90%] min-[900px]:self-start",
 ];
 const rightLayout = [
-  "z-20 mt-4 lg:mt-0 lg:-ml-16 lg:w-[86%]",
-  "z-10 lg:ml-auto lg:w-full",
-  "z-20 mt-2 lg:mt-0 lg:-ml-4 lg:w-[90%]",
-  "z-10 lg:ml-auto lg:w-[94%]",
-  "z-20 mt-3 lg:mt-0 lg:-ml-12 lg:w-[88%]",
+  "min-[900px]:w-[88%] min-[900px]:self-end",
+  "min-[900px]:w-full",
+  "min-[900px]:w-[92%] min-[900px]:self-start",
+  "min-[900px]:w-[86%] min-[900px]:self-end",
 ];
 
 function PhotoCluster({
@@ -158,7 +170,7 @@ function PhotoCluster({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-start justify-center gap-y-6 lg:flex-nowrap lg:flex-col lg:items-start lg:justify-start lg:gap-16",
+        "grid grid-cols-2 items-start gap-x-5 gap-y-10 sm:gap-x-8 min-[900px]:flex min-[900px]:h-full min-[900px]:flex-col min-[900px]:justify-between min-[900px]:gap-12",
         className,
       )}
     >
@@ -166,11 +178,12 @@ function PhotoCluster({
         <div
           key={i}
           className={cn(
-            "relative -mx-1.5 w-[46%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0",
+            "relative min-w-0 w-full shrink-0",
             layout[i % layout.length],
           )}
         >
           <PhotoFrame photo={photo} index={i + offset} />
+          {(i === 0 || i === 4) && <HeartIcon aria-hidden className="pointer-events-none absolute -right-2 -top-2 z-10 size-6 -rotate-12 text-rose drop-shadow-sm" />}
         </div>
       ))}
     </div>
@@ -179,9 +192,9 @@ function PhotoCluster({
 
 function ScrapNote({ children, className }: { children: string; className?: string }) {
   return (
-    <Reveal className={cn("hidden lg:block", className)}>
-      <p className="font-hand text-2xl leading-tight text-rose">{children}</p>
-      <DoodleArrow className="mt-1 h-12 w-20" />
+    <Reveal className={cn("hidden min-[900px]:block", className)}>
+      <p className="font-hand text-3xl leading-tight text-rose">{children}</p>
+      <DoodleArrow className="mt-1 h-9 w-16" />
     </Reveal>
   );
 }
@@ -192,7 +205,7 @@ function LetterPage() {
   const right = photos.slice(Math.ceil(photos.length / 2));
 
   return (
-    <div className="relative min-h-dvh bg-romance">
+    <div className="relative min-h-dvh overflow-x-clip bg-romance">
       <PageVeil mode="enter" />
       {veilTone && <PageVeil mode="leave" tone={veilTone} />}
       <div aria-hidden className="pointer-events-none fixed inset-0">
@@ -203,10 +216,10 @@ function LetterPage() {
 
       <main className={cn("page-enter relative z-10 pb-24", leaving && "page-leave")}>
         {/* Heading */}
-        <header className="mx-auto max-w-3xl px-5 pt-16 text-center sm:pt-24">
+        <header className="mx-auto max-w-5xl px-6 pt-12 text-center sm:pt-16">
           <p className="font-hand text-2xl text-rose sm:text-3xl">from Banti, with all his heart</p>
-          <h1 className="mt-2 font-display text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-            <span className="text-gradient-love">A Little Letter for My Rasmalai</span> 💌
+          <h1 className="mt-3 font-hand text-5xl font-semibold leading-[1.1] text-wine sm:text-6xl">
+            {scrapbook.heading}
           </h1>
           <Ornament />
         </header>
@@ -214,19 +227,21 @@ function LetterPage() {
         {/* Scrapbook */}
         <section
           aria-label="Love letter"
-          className="relative mx-auto mt-14 grid max-w-6xl gap-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(0,1fr)] lg:gap-8"
+          className="relative mx-auto mt-12 grid max-w-[1400px] grid-cols-1 gap-y-14 px-6 sm:px-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,2.8fr)_minmax(0,1fr)] min-[900px]:gap-x-8 xl:gap-x-12"
         >
-          <div className="lg:pt-4">
+          <div className="order-2 min-w-0 min-[900px]:order-1 min-[900px]:flex min-[900px]:flex-col min-[900px]:pb-16 min-[900px]:pt-4">
+            <ScrapNote className="mb-10 pl-2 -rotate-6">{scrapbook.leftNote}</ScrapNote>
             <PhotoCluster items={left} offset={0} layout={leftLayout} />
-            <ScrapNote className="mt-14 pl-6">the best chapters start with you</ScrapNote>
+            <ScrapNote className="mt-12 pl-2">the best chapters start with you</ScrapNote>
           </div>
 
-          <div className="relative z-10 pt-8">
-            <LoveLetter />
+          <div className="relative z-10 order-1 min-w-0 pt-8 min-[900px]:order-2">
+            <LoveLetter onProposal={() => go("/proposal")} />
           </div>
 
-          <div className="lg:pt-32">
-            <Reveal className="mb-10 hidden justify-end lg:flex">
+          <div className="order-3 min-w-0 min-[900px]:flex min-[900px]:flex-col min-[900px]:pb-4 min-[900px]:pt-16">
+            <ScrapNote className="mb-12 pl-3 rotate-6">{scrapbook.rightNote}</ScrapNote>
+            <Reveal className="mb-10 hidden justify-end min-[900px]:flex">
               <span className="tape-stripe -rotate-6 rounded-sm px-4 py-1 font-hand text-2xl text-wine">
                 xoxo
               </span>
@@ -303,22 +318,6 @@ function LetterPage() {
           </ul>
         </section>
 
-        {/* One last thing */}
-        <section aria-label="One last thing" className="mx-auto mt-32 max-w-2xl px-5 text-center">
-          <Reveal>
-            <HeartIcon className="mx-auto size-10 animate-heartbeat text-rose" />
-            <p className="mt-6 font-display text-3xl font-medium italic leading-snug text-wine sm:text-4xl">
-              There is just one last thing I wanna ask of you...
-            </p>
-            <div className="mt-10 flex justify-center">
-              <span className="inline-flex animate-heartbeat">
-                <Button variant="love" size="xl" onClick={() => go("/proposal")}>
-                  WANNA KNOW? 💗
-                </Button>
-              </span>
-            </div>
-          </Reveal>
-        </section>
       </main>
     </div>
   );

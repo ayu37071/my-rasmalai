@@ -268,6 +268,21 @@
   box-shadow: var(--shadow-paper), inset 0 0 50px var(--paper-edge);
 }
 
+/* Static deckled edges, scoped to the letter page. */
+.scrapbook-paper::before,
+.scrapbook-paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: var(--paper);
+  clip-path: polygon(0 35%, 3% 65%, 7% 20%, 12% 60%, 17% 35%, 23% 75%, 30% 25%, 36% 60%, 43% 30%, 50% 70%, 57% 35%, 63% 65%, 70% 20%, 77% 60%, 84% 30%, 91% 70%, 97% 25%, 100% 45%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.scrapbook-paper::before { top: -8px; }
+.scrapbook-paper::after { bottom: -8px; transform: rotate(180deg); }
+
 @utility polaroid {
   background: oklch(1 0 0);
   padding: 0.6rem 0.6rem 0;

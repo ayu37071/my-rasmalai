@@ -12,6 +12,12 @@ import {
 
 /** Everything Banti says on the love letter page lives here, so it is easy to edit. */
 
+export const scrapbook = {
+  heading: "A Little Letter for My Rasmalai ❤️",
+  leftNote: "You & Me ♡",
+  rightNote: "Always... ♡",
+};
+
 export const letter = {
   dateLine: "written late at night, thinking of you",
   greeting: "My dearest Rasmalai,",
