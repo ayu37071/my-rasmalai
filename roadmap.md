@@ -1,9 +1,6 @@
-# GitHub Pages preparation
+# GitHub Pages deployment repair
 
-- [x] Configure a static build at `/my-rasmalai/` with working page links.
-- [x] Make photographs and other assets portable without credentials.
-- [x] Add deployment on pushes to `main` and beginner setup instructions.
-- [x] Verify configuration, navigation, tests, and available automatic build results.
-
-The first GitHub Actions run will verify the complete Pages production export;
-GitHub repository settings and a remote workflow run are not accessible here.
+- [x] Reproduce the failed export and inspect its actual output.
+- [x] Generate and validate three distinct static pages with all sixteen photos.
+- [x] Test direct loads, refresh, navigation, history, and proposal answers from the static output.
+- [ ] Verify the resulting GitHub Actions deployment after repository synchronization. Blocked: Lovable pushes the saved commit after this turn ends; the latest accessible run is the prior failure, and GitHub denies access to its full logs without repository-admin authorization. The public site currently returns 404.

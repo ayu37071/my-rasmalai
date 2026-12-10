@@ -36,5 +36,5 @@ use the editor.
 - The site is fully static: no backend, database, auth or paid APIs — it must stay free-static-hosting friendly.
 - Page-to-page navigation goes through `usePageLeave` (preloads the next page, plays the leave animation, shows `PageVeil`) — keep transitions consistent and instant to load.
 - Animations must stay compositor-friendly (transform/opacity only; no animated width/height/background-position/blur on large areas) and every new animated class must be listed in the reduced-motion block in `src/styles.css`.
-- GitHub Pages uses `build:pages` to prerender all three pages under the repository base and exports only static files to `dist`; the normal Lovable preview stays at `/`.
+- GitHub Pages uses native TanStack prerender with `nitro: false` in `github-pages` mode; export preserves and validates the three distinct `dist/client` HTML pages and original assets before emitting static-only `dist`, because Pages cannot run a server or hydrate a duplicated homepage as another route. The normal Lovable preview stays at `/`.
 - Portable photo byte sources are kept in `scripts/photo-bytes.mjs` and emitted by the Vite client build; this avoids requiring private CDN access or credentials in GitHub Actions while retaining original photo pointers for preview.

@@ -4,7 +4,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { photoBytes } from "./scripts/photo-bytes.mjs";
 
 export default (env: Parameters<ReturnType<typeof defineConfig>>[0]) => {
-  const githubPages = env.command === "build" && env.mode !== "development";
+  const githubPages = env.mode === "github-pages";
 
   return defineConfig({
     vite: {
@@ -27,9 +27,22 @@ export default (env: Parameters<ReturnType<typeof defineConfig>>[0]) => {
           ]
         : [],
     },
+    // TanStack's own preview server renders the pages at build time. Pages
+    // serves the resulting HTML/assets only, so no deployment adapter is needed.
+    ...(githubPages ? { nitro: false } : {}),
     tanstackStart: {
       server: { entry: "server" },
-      ...(githubPages ? { spa: { enabled: true } } : {}),
+      ...(githubPages
+        ? {
+            pages: [{ path: "/" }, { path: "/letter" }, { path: "/proposal" }],
+            prerender: {
+              enabled: true,
+              autoStaticPathsDiscovery: false,
+              crawlLinks: false,
+              concurrency: 2,
+            },
+          }
+        : {}),
     },
   })(env);
 };

@@ -36,6 +36,8 @@ jobs:
         run: bun run test --maxWorkers=2
       - name: Build static site
         run: bun run build:pages
+      - name: Verify static deployment artifact
+        run: node scripts/verify-pages.mjs dist
       - name: Upload dist
         uses: actions/upload-pages-artifact@v3
         with:

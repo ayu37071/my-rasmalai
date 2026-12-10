@@ -30,7 +30,7 @@ npm run dev
 
 ## Free GitHub Pages hosting
 
-The site will be at `https://YOUR-GITHUB-USERNAME.github.io/my-rasmalai/`.
+The site will be at `https://ayu37071.github.io/my-rasmalai/`.
 
 ### One-time setup on GitHub
 
@@ -49,8 +49,14 @@ to GitHub's Pages and Actions usage limits.
 
 ### Static export
 
-`bun run build:pages` restores the original photographs, uses the Vite base
-`/my-rasmalai/`, prerenders all three pages, and exports only static files to **dist**.
+`bun run build:pages` includes the original photographs, uses the Vite base
+`/my-rasmalai/`, and uses TanStack's native prerender without a Nitro deployment
+adapter. It generates a distinct HTML page for each of the three routes in
+**dist/client** and preserves those pages when exporting static files to **dist**.
+It does not copy a homepage or SPA shell into the other routes. Direct visits
+and refreshes use each route's own directory index on GitHub Pages.
+The exporter and workflow verify all three pages, local asset paths, JavaScript,
+CSS, and exact bytes of all sixteen photos before uploading anything.
 The workflow deploys **dist**, not the server bundle. Fonts continue using the
 same free Google Fonts stylesheets. The normal Lovable preview stays unchanged.
 
