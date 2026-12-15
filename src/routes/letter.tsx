@@ -130,18 +130,18 @@ function LoveLetter() {
  * Desktop: loose columns either side, some overlapping the letter's edge.
  */
 const leftLayout = [
-  "z-10 mt-3 lg:mt-0 lg:w-full",
-  "z-20 lg:ml-auto lg:-mr-16 lg:w-[86%]",
-  "z-10 mt-5 lg:mt-0 lg:w-[92%]",
-  "z-20 lg:ml-auto lg:-mr-12 lg:w-[88%]",
-  "z-10 mt-4 lg:mt-0 lg:w-[94%]",
+  "z-10 mt-3 md:mt-0 md:w-full",
+  "z-20 md:ml-auto md:-mr-3 md:w-[92%]",
+  "z-10 mt-5 md:mt-0 md:w-[92%]",
+  "z-20 md:ml-auto md:-mr-3 md:w-[92%]",
+  "z-10 mt-4 md:mt-0 md:w-[94%]",
 ];
 const rightLayout = [
-  "z-20 mt-4 lg:mt-0 lg:-ml-16 lg:w-[86%]",
-  "z-10 lg:ml-auto lg:w-full",
-  "z-20 mt-2 lg:mt-0 lg:-ml-4 lg:w-[90%]",
-  "z-10 lg:ml-auto lg:w-[94%]",
-  "z-20 mt-3 lg:mt-0 lg:-ml-12 lg:w-[88%]",
+  "z-20 mt-4 md:mt-0 md:-ml-3 md:w-[92%]",
+  "z-10 md:ml-auto md:w-full",
+  "z-20 mt-2 md:mt-0 md:-ml-3 md:w-[92%]",
+  "z-10 md:ml-auto md:w-[94%]",
+  "z-20 mt-3 md:mt-0 md:-ml-3 md:w-[92%]",
 ];
 
 function PhotoCluster({
@@ -158,7 +158,7 @@ function PhotoCluster({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-start justify-center gap-y-6 lg:flex-nowrap lg:flex-col lg:items-start lg:justify-start lg:gap-16",
+        "flex flex-wrap items-start justify-center gap-y-6 md:flex-nowrap md:flex-col md:items-start md:justify-start md:gap-12",
         className,
       )}
     >
@@ -166,7 +166,7 @@ function PhotoCluster({
         <div
           key={i}
           className={cn(
-            "relative -mx-1.5 w-[46%] shrink-0 sm:-mx-0 sm:w-[30%] lg:mx-0",
+            "relative -mx-1.5 w-[46%] shrink-0 sm:-mx-0 sm:w-[30%] md:mx-0 md:w-full",
             layout[i % layout.length],
           )}
         >
@@ -214,9 +214,9 @@ function LetterPage() {
         {/* Scrapbook */}
         <section
           aria-label="Love letter"
-          className="relative mx-auto mt-14 grid max-w-6xl gap-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(0,1fr)] lg:gap-8"
+          className="relative mx-auto mt-14 grid max-w-6xl gap-12 px-5 md:grid-cols-[minmax(0,0.78fr)_minmax(0,2.6fr)_minmax(0,0.78fr)] md:gap-6"
         >
-          <div className="lg:pt-4">
+          <div className="md:pt-4">
             <PhotoCluster items={left} offset={0} layout={leftLayout} />
             <ScrapNote className="mt-14 pl-6">the best chapters start with you</ScrapNote>
           </div>
@@ -225,8 +225,8 @@ function LetterPage() {
             <LoveLetter />
           </div>
 
-          <div className="lg:pt-32">
-            <Reveal className="mb-10 hidden justify-end lg:flex">
+          <div className="md:pt-20">
+            <Reveal className="mb-10 hidden justify-end md:flex">
               <span className="tape-stripe -rotate-6 rounded-sm px-4 py-1 font-hand text-2xl text-wine">
                 xoxo
               </span>
